@@ -181,6 +181,20 @@ class AssertSelectTest < ActiveSupport::TestCase
     assert_select "rss"
   end
 
+  def test_assert_dom_includes_the_explicit_root_element
+    render_html <<~HTML
+      <article id="root">
+        <article id="child"></article>
+      </article>
+      <article id="unrelated"></article>
+    HTML
+
+    root = document_root_element.at_css("#root")
+    assert_dom root, "article", 2 do |elements|
+      assert_equal %w[root child], elements.map { |element| element["id"] }
+    end
+  end
+
   def test_nested_assert_select
     render_html '<div id="1">foo</div><div id="2">foo</div>'
     assert_select "div" do |elements|

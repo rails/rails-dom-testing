@@ -80,6 +80,7 @@ module Rails
                     "an element that does not exist?"
                 elsif possible_root.respond_to?(:css)
                   @values.shift # remove the root, so selector is the first argument
+                  return Nokogiri::XML::NodeSet.new(possible_root.document, [possible_root]) if possible_root.is_a?(Nokogiri::XML::Element)
                   possible_root
                 elsif previous_selection
                   previous_selection
